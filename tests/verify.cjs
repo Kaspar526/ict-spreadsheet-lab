@@ -78,7 +78,7 @@ assert.equal(memory['hk-ict-original-18'],undefined);checks++;
 const startup=fs.readFileSync('docs/start.js','utf8');assert.doesNotThrow(()=>vm.runInNewContext(startup,{get localStorage(){throw new Error('Storage unavailable');}}));checks++;
 // Reproduce FIND completion, closing/freezing the page, and showing it again.
 ctx.location.hash='#text';run(`render();selected.text='t9';functionPage()`);doc.querySelector('#formulaInput').value='"-"';click('checkAnswer');assert.equal(run('solved.length'),1);assert.equal(typeof listeners.pagehide,'function');listeners.pagehide({persisted:true});assert.equal(run('solved.length'),0);assert.equal(doc.querySelector('#doneCount').textContent,0);assert(doc.querySelector('#checkAnswer'));listeners.pageshow({persisted:true});assert.equal(run('solved.length'),0);checks+=6;
-const pageHtml=fs.readFileSync('docs/index.html','utf8');for(const asset of ['start.js','engine.js','data.js','guides.js','app.js','features.js','style.css']){assert(pageHtml.includes(asset+'?v=20261202-analysis-1'),asset+' missing cache version');checks++;}
+const pageHtml=fs.readFileSync('docs/index.html','utf8');for(const asset of ['start.js','engine.js','data.js','guides.js','app.js','features.js','style.css']){assert(pageHtml.includes(asset+'?v=20261202-analysis-2'),asset+' missing cache version');checks++;}
 assert(pageHtml.indexOf('start.js?')<pageHtml.indexOf('app.js?'));checks++;
 // New spreadsheet tools: calculations, configuration, grading, and session reset.
 assert.equal(run('FEATURE_TASKS.length'),9);checks++;
@@ -88,7 +88,7 @@ assert.equal(run('seekModel(0,"B2").value'),100);
 assert.equal(run('seekModel(1500,"B3").value'),35);
 assert.equal(run('seekModel(NaN,"B2")'),null);
 assert.equal(run('seekModel(1000,"B8")'),null);checks+=5;
-ctx.location.hash='#goal-seek';run('render()');doc.querySelector('#goalTarget').value='1500';doc.querySelector('#goalChange').value='B3';doc.querySelector('#goalForm').onsubmit({preventDefault(){}});assert.equal(run('goalState.result.value'),35);assert.equal(run('goalState.result.grid.B8'),1500);assert.equal(run('solved.length'),0);checks+=3;
+ctx.location.hash='#goal-seek';run('render()');doc.querySelector('#goalTarget').value='1500';doc.querySelector('#goalChange').value='B3';doc.querySelector('#goalForm').onsubmit({preventDefault(){}});assert.equal(run('goalState.result.value'),35);assert.equal(run('goalState.result.grid.B8'),1500);assert(doc.querySelector('#content').innerHTML.includes('本題固定起始數據'));checks++;assert.equal(run('solved.length'),0);checks+=3;
 doc.querySelector('#goalTarget').value='';doc.querySelector('#goalForm').onsubmit({preventDefault(){}});assert.equal(run('goalState.result'),null);assert(run('goalState.error'));checks+=2;
 assert.deepEqual([...run('SCENARIO_PRESETS.map(s=>scenarioProfit(s))')],[0,1340,-440]);checks++;
 ctx.location.hash='#scenarios';run('render()');doc.querySelectorAll('[data-scenario]')[1].onclick();assert.equal(run('scenarioState.active'),1);assert(doc.querySelector('#content').innerHTML.includes('1340'));checks+=2;
